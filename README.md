@@ -142,3 +142,21 @@ docker compose up --build -d
 
 | Method | Endpoint | Description |
 |---|
+
+
+## My Career Focus: Backend Engineering
+
+My primary area of interest is **Backend Engineering**, particularly building reliable, secure, and scalable systems that solve real-world problems.
+
+Through this project, I have developed an interest in:
+
+- Designing and developing RESTful APIs using Python and FastAPI.
+- Database design, PostgreSQL, SQLAlchemy, and data management.
+- Building reliable transaction and payment processing systems.
+- Backend validation, error handling, and application security.
+- Writing automated tests and maintaining code quality.
+- Designing scalable backend services and integrating different systems.
+
+I am particularly interested in growing my skills in **fintech backend systems**, including payment infrastructure, money transfers, transaction processing, and financial services.
+
+My long-term goal is to become a strong Backend Engineer while continuously learning, contributing to production-level systems, and developing solutions that have a meaningful impact.
