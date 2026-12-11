@@ -1,19 +1,144 @@
-# Wiremit Practical
+# Wiremit Practical – Money Transfer API
 
-A money transfer service developed as part of
-the Wiremit Graduate Trainee Engineering
-Take-Home Practical.
+A money transfer service developed as part of the Wiremit Graduate Trainee Engineering Take-Home Practical.
+
+The API allows customers to create, retrieve, cancel and list money transfers. It uses USD and calculates a 3% transfer fee with a minimum fee of $2.00.
 
 ## Technology Stack
 
-- Python
+- Python 3.12
 - FastAPI
-- PostgreSQL
+- PostgreSQL 17
 - SQLAlchemy
+- Pydantic
 - Pytest
-- Docker
+- Docker and Docker Compose
 - GitHub Actions
 
-## Project Status
+## Features
 
-Development in progress.
+- Customer, recipient and transfer database tables.
+- Database constraints and relationships.
+- Transfer fee calculation.
+- Create a transfer.
+- Retrieve a transfer by ID.
+- Cancel pending transfers.
+- List customer transfers, newest first.
+- Filter customer transfers by status.
+- Input validation and clear error responses.
+- Automated unit and API tests.
+- Docker-based development environment.
+- GitHub Actions continuous integration.
+
+## Transfer Fee Rules
+
+The transfer fee is calculated as:
+
+`Fee = max(3% of transfer amount, USD 2.00)`
+
+The accepted transfer amount is between USD 10.00 and USD 1,000.00.
+
+| Transfer amount | Fee |
+|---:|---:|
+| $10.00 | $2.00 |
+| $50.00 | $2.00 |
+| $66.67 | $2.00 |
+| $100.00 | $3.00 |
+| $1,000.00 | $30.00 |
+
+The fee is rounded to two decimal places.
+
+## Project Structure
+
+```text
+wiremit-practical/
+├── app/
+│   ├── routes/
+│   │   ├── __init__.py
+│   │   └── transfers.py
+│   ├── database.py
+│   ├── fees.py
+│   ├── main.py
+│   ├── models.py
+│   └── schemas.py
+├── database/
+│   ├── schema.sql
+│   └── queries.sql
+├── tests/
+│   ├── test_api.py
+│   └── test_fees.py
+├── .github/
+│   └── workflows/
+│       └── tests.yml
+├── .dockerignore
+├── .env.example
+├── .gitignore
+├── Dockerfile
+├── docker-compose.yml
+├── requirements.txt
+└── README.md
+```
+
+## Running the Project with Docker
+
+### Requirements
+
+- Docker Desktop
+- Git
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/cleopasrungwe/wiremit-practical.git
+cd wiremit-practical
+```
+
+### 2. Configure environment variables
+
+```bash
+cp .env.example .env
+```
+
+The example configuration uses development credentials. Change them if using this project outside a local development environment.
+
+### 3. Start the application
+
+```bash
+docker compose up --build -d
+```
+
+Docker Compose starts PostgreSQL and the FastAPI application. PostgreSQL loads the database schema and sample data during its initialisation.
+
+### 4. Check running services
+
+```bash
+docker compose ps
+```
+
+### 5. Access the API
+
+- API: http://localhost:8000
+- Interactive Swagger documentation: http://localhost:8000/docs
+- Health check: http://localhost:8000/health
+
+The PostgreSQL database is exposed on host port `5433` to avoid conflicts with other local PostgreSQL containers. The API connects to PostgreSQL internally through Docker on port `5432`.
+
+### 6. Stop the application
+
+```bash
+docker compose down
+```
+
+To remove the database volume and reset the sample database:
+
+```bash
+docker compose down -v
+docker compose up --build -d
+```
+
+**Warning:** Removing the volume deletes the database data.
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|
