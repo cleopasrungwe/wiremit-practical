@@ -4,6 +4,26 @@ A money transfer service developed as part of the Wiremit Graduate Trainee Engin
 
 The API allows customers to create, retrieve, cancel and list money transfers. It uses USD and calculates a 3% transfer fee with a minimum fee of $2.00.
 
+
+## Demo Login Credentials
+
+Use the following sample accounts to access the Wiremit frontend demonstration.
+
+| Demo User | Email Address | Password |
+|---|---|---|
+| User 1 | john@example.com | Any password |
+| User 2 | mary@example.com | Any password |
+| User 3 | peter@example.com | Any password |
+
+**Login Instructions:**
+1. Start the application using Docker Compose.
+2. Open the frontend in your browser.
+3. Enter one of the demo email addresses above.
+4. Enter any non-empty password.
+5. Click **Sign In**.
+
+**Note:** These are demonstration accounts. Password authentication is not implemented; the frontend checks whether the email belongs to a registered demo customer. No real money is transferred.
+
 ## Technology Stack
 
 - Python 3.12
