@@ -1,12 +1,15 @@
+
 from fastapi.encoders import jsonable_encoder
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
 from app.database import engine
-from app.routes.transfers import router
+from app.routes.transfers import router as transfers_router
+from app.routes.customers import router as customers_router
 
 app = FastAPI(
     title="Wiremit Transfers API",
@@ -14,7 +17,17 @@ app = FastAPI(
     version="1.0.0",
 )
 
-app.include_router(router)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+app.include_router(transfers_router)
+app.include_router(customers_router)
+
 
 @app.exception_handler(RequestValidationError)
 async def validation_exception_handler(
